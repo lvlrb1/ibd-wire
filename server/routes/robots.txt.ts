@@ -1,0 +1,10 @@
+export default defineEventHandler((event) => {
+  const base = useRuntimeConfig().public.siteUrl
+  setHeader(event, 'Content-Type', 'text/plain; charset=utf-8')
+  return `User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: ${base}/sitemap.xml
+`
+})

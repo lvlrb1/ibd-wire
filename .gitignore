@@ -1,0 +1,19 @@
+# Nuxt / Nitro
+.nuxt
+.output
+.data
+dist
+
+# Dependencies
+node_modules
+
+# Local data
+*.sqlite
+*.sqlite3
+*.db
+data/
+
+# Env & logs
+.env
+*.log
+.DS_Store
