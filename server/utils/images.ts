@@ -2,7 +2,8 @@ import * as cheerio from 'cheerio'
 import { getArticlesNeedingImage, setImage } from '../db/articles'
 
 const CONTACT = process.env.CRAWLER_CONTACT || 'news@ibdwire.com'
-const UA = `IBDWireBot/1.0 (+https://ibdwire.com; ${CONTACT})`
+const SITE = process.env.SITE_URL || 'https://ibdwire.com'
+const UA = `IBDWireBot/1.0 (+${SITE}; ${CONTACT})`
 
 // Domains whose links are redirects or logo-only pages — not worth fetching for
 // a per-article image.

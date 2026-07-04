@@ -1,5 +1,7 @@
 # Authorized Digital Sellers (IAB ads.txt)
-# Replace pub-0000000000000000 with your AdSense publisher id (digits only)
-# once approved. This tells advertisers you're an authorized seller of this
-# site's inventory and protects your ad revenue from spoofing.
-google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+# No ad inventory is currently sold programmatically on this site.
+#
+# After AdSense approval, replace this file's contents with the single line
+# below, using your real publisher id (ca-pub-XXXXXXXXXXXXXXXX → digits only):
+#
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0

@@ -9,7 +9,7 @@ useSeoMeta({
 <template>
   <article class="prose">
     <h1>Privacy Policy</h1>
-    <p><em>Last updated: {{ new Date().getFullYear() }}</em></p>
+    <p><em>Last updated: July 4, 2026</em></p>
 
     <p>
       This Privacy Policy explains how {{ cfg.siteName }} (“we”, “us”) handles information when you
@@ -19,16 +19,31 @@ useSeoMeta({
     <h2>Information we collect</h2>
     <p>
       We do not require accounts and do not ask for personal information to read the site. Our hosting
-      and analytics providers may collect standard technical data such as your IP address, browser
-      type, and pages visited, in order to operate and secure the service.
+      provider may collect standard technical data such as your IP address, browser type, and pages
+      visited, in order to operate and secure the service.
+    </p>
+
+    <h2>Your consent choices</h2>
+    <p>
+      When you first visit, a consent banner lets you accept or reject non-essential cookies. Analytics
+      and advertising services described below load <strong>only if you accept</strong>. If you reject,
+      we set a single cookie that records your choice and nothing else loads. You can change your mind
+      by clearing this site’s cookies in your browser, which will show the banner again.
+    </p>
+
+    <h2>Analytics</h2>
+    <p>
+      If you consent, we use <a href="https://posthog.com" target="_blank" rel="noopener">PostHog</a>
+      to understand how the site is used (pages viewed, approximate region, browser type). We use this
+      data in aggregate to improve the site. We do not sell personal information.
     </p>
 
     <h2>Cookies &amp; advertising</h2>
     <p>
-      We display advertising, including through Google AdSense. Third-party vendors, including Google,
-      use cookies to serve ads based on your prior visits to this and other websites. Google’s use of
-      advertising cookies enables it and its partners to serve ads to you based on your visit to our
-      site and/or other sites on the Internet.
+      If you consent, we display advertising, including through Google AdSense. Third-party vendors,
+      including Google, use cookies to serve ads based on your prior visits to this and other websites.
+      Google’s use of advertising cookies enables it and its partners to serve ads to you based on your
+      visit to our site and/or other sites on the Internet.
     </p>
     <p>
       You may opt out of personalized advertising by visiting

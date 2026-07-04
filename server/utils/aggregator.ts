@@ -11,7 +11,8 @@ import {
 import { enrichImages } from './images'
 
 const CONTACT = process.env.CRAWLER_CONTACT || 'news@ibdwire.com'
-const UA = `IBDWireBot/1.0 (+https://ibdwire.com; ${CONTACT})`
+const SITE = process.env.SITE_URL || 'https://ibdwire.com'
+const UA = `IBDWireBot/1.0 (+${SITE}; ${CONTACT})`
 
 const parser = new Parser({
   timeout: 15000,
