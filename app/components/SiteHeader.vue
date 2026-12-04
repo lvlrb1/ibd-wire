@@ -16,7 +16,6 @@ const today = longDate()
     </div>
     <nav class="container nav" aria-label="Main">
       <NuxtLink to="/findings">AI findings</NuxtLink>
-      <NuxtLink to="/projects">Research you can run</NuxtLink>
       <NuxtLink to="/news">News wire</NuxtLink>
       <NuxtLink to="/about">About</NuxtLink>
     </nav>

@@ -5,7 +5,6 @@ const { public: cfg } = useRuntimeConfig()
 const { data } = await useResearch()
 
 const findings = computed(() => data.value?.findings ?? [])
-const projects = computed(() => data.value?.projects ?? [])
 
 // Lead with the newest entry flagged as featured (else simply the newest).
 const lead = computed(() => findings.value.find((f) => f.featured) ?? findings.value[0] ?? null)
@@ -20,8 +19,8 @@ const lastChecked = computed(() => {
 
 const metaDescription =
   'A sourced, plain-language tracker of how AI and machine learning are being used to understand, ' +
-  'diagnose and treat Crohn’s disease and ulcerative colitis — plus open research projects anyone ' +
-  'with a laptop can work on. Checked for new research every day.'
+  'diagnose and treat Crohn’s disease and ulcerative colitis. Every entry is labelled by evidence ' +
+  'level and linked to its source. Checked for new research every day.'
 
 useSeoMeta({
   title: '',
@@ -55,8 +54,8 @@ useHead(() => ({
     <section class="lede">
       <h2 class="lede__headline">What is AI actually finding out about Crohn’s &amp; colitis?</h2>
       <p class="lede__sub">
-        A plain-language record of real results, each one linked to the study behind it, and a list of
-        open problems you can work on yourself.
+        A plain-language record of real results, each one labelled by how solid the evidence is and
+        linked to the study behind it.
       </p>
       <p v-if="lastChecked" class="lede__status">
         Last checked for new research: <strong>{{ lastChecked }}</strong>
@@ -79,17 +78,8 @@ useHead(() => ({
       </section>
 
       <aside class="tracker__side">
-        <section aria-labelledby="projects-head">
-          <h2 id="projects-head" class="col-head">Research you can run</h2>
-          <p class="side-note">
-            No wet lab needed. These are computational problems where public data and a laptop are
-            enough to contribute something useful.
-          </p>
-          <ProjectCard v-for="p in projects" :key="p.slug" :project="p" />
-        </section>
-
+        <h2 id="how-head" class="col-head">How to read this page</h2>
         <section class="side-box" aria-labelledby="how-head">
-          <h2 id="how-head" class="side-box__head">How to read this page</h2>
           <ul>
             <li><span class="badge badge--peer-reviewed">Peer-reviewed study</span> Checked by other scientists before publication.</li>
             <li><span class="badge badge--preprint">Preprint</span> Shared publicly but not yet checked. Treat as provisional.</li>

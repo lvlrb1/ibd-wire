@@ -57,10 +57,7 @@ overhyped entry does more harm to a patient than a missing one. When in doubt, l
 
 5. **Maintain what is there.** If you come across evidence that an existing entry is out of
    date (a preprint has now been published, a result was corrected or retracted, a link has
-   moved), fix the entry and set its `updated` date. If a new finding clearly belongs with
-   one of the projects in `content/projects/`, add its slug to that project's
-   `relatedFindings`. Change project text only for a concrete reason, such as a dataset or
-   tool that has moved or a notable new open resource, and then set the project's `updated`.
+   moved), fix the entry and set its `updated` date.
 
 6. **Record the run.** Set `content/status.json` → `lastChecked` to the current UTC time
    (ISO 8601) and `note` to one plain sentence, e.g. `"Added 1 finding; 14 candidates did

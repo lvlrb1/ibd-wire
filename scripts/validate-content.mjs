@@ -123,46 +123,6 @@ for (const { file, slug, data: f } of findings) {
   }
 }
 
-// ---- Projects ---------------------------------------------------------------
-const projects = loadDir('projects')
-const findingSlugs = new Set(findings.map((f) => f.slug))
-const orders = new Map()
-
-for (const { file, slug, data: p } of projects) {
-  checkKeys(
-    file,
-    p,
-    ['slug', 'order', 'title', 'tagline', 'problem', 'steps', 'resources', 'skills', 'effort', 'relatedFindings', 'updated'],
-    ['caution'],
-  )
-  if (p.slug !== slug) err(file, `"slug" (${p.slug}) must match the file name`)
-  if (!SLUG.test(slug)) err(file, 'file name must be lowercase-kebab-case')
-  checkText(file, p, 'title', 10, 100)
-  checkText(file, p, 'tagline', 30, 220)
-  checkText(file, p, 'problem', 80, 900)
-  checkText(file, p, 'effort', 3, 80)
-  if ('caution' in p) checkText(file, p, 'caution', 40, 600)
-  if (!isDate(p.updated)) err(file, '"updated" must be YYYY-MM-DD')
-  if (!Number.isInteger(p.order)) err(file, '"order" must be a whole number')
-  else if (orders.has(p.order)) err(file, `"order" ${p.order} is already used by ${orders.get(p.order)}`)
-  else orders.set(p.order, file)
-  if (!Array.isArray(p.steps) || p.steps.length < 2 || !p.steps.every(isText)) err(file, '"steps" needs at least two steps')
-  if (!Array.isArray(p.skills) || !p.skills.length || !p.skills.every(isText)) err(file, '"skills" must be a non-empty list')
-  if (!Array.isArray(p.resources) || !p.resources.length) {
-    err(file, '"resources" needs at least one link')
-  } else {
-    p.resources.forEach((r, i) => {
-      if (!r || typeof r !== 'object') return err(file, `resources[${i}] must be an object`)
-      checkKeys(file, r, ['label', 'url', 'note'])
-      if (!isText(r.label) || !isText(r.note)) err(file, `resources[${i}] needs a label and a note`)
-      if (!isHttps(r.url)) err(file, `resources[${i}].url must be an https:// link`)
-      else if (!addedSince) urls.push({ file, url: r.url })
-    })
-  }
-  if (!Array.isArray(p.relatedFindings)) err(file, '"relatedFindings" must be a list (it can be empty)')
-  else for (const s of p.relatedFindings) if (!findingSlugs.has(s)) err(file, `relatedFindings: no finding named "${s}"`)
-}
-
 // ---- Status -----------------------------------------------------------------
 const status = readJson(join(root, 'status.json'), 'status.json')
 if (status) {
@@ -215,4 +175,4 @@ if (errors.length) {
   console.error(`\n${errors.length} content error(s). Nothing should be published until these are fixed.`)
   process.exit(1)
 }
-console.log(`Content OK — ${findings.length} finding(s), ${projects.length} project(s)${warnings.length ? `, ${warnings.length} warning(s)` : ''}.`)
+console.log(`Content OK — ${findings.length} finding(s)${warnings.length ? `, ${warnings.length} warning(s)` : ''}.`)

@@ -35,27 +35,6 @@ export interface Finding {
   featured?: boolean
 }
 
-export interface ProjectResource {
-  label: string
-  url: string
-  note: string
-}
-
-export interface Project {
-  slug: string
-  order: number
-  title: string
-  tagline: string
-  problem: string
-  steps: string[]
-  resources: ProjectResource[]
-  skills: string[]
-  effort: string
-  caution?: string
-  relatedFindings: string[]
-  updated: string
-}
-
 export interface UpdateStatus {
   /** ISO timestamp of the last time the update task looked for new research. */
   lastChecked: string

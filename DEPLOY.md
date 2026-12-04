@@ -4,7 +4,7 @@ A step-by-step checklist to take this from local to live. Assumes the Supabase
 project already exists (it does) with the schema applied (it is).
 
 > **What needs the database.** Only the news wire (`/news`, category and topic pages, the
-> crawl cron). The research tracker — the home page, `/findings`, `/projects` — is built from
+> crawl cron). The research tracker — the home page and `/findings` — is built from
 > the JSON files in `content/` and is published by merging to `main`; it needs no database
 > and no environment variables beyond `SITE_URL`.
 

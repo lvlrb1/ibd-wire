@@ -7,17 +7,13 @@ const route = useRoute()
 const { public: cfg } = useRuntimeConfig()
 const slug = computed(() => String(route.params.slug))
 
-const { data, error } = await useFetch<{
-  finding: Finding
-  relatedProjects: { slug: string; title: string; tagline: string }[]
-}>(() => `/api/research/findings/${slug.value}`)
+const { data, error } = await useFetch<{ finding: Finding }>(() => `/api/research/findings/${slug.value}`)
 
 if (error.value || !data.value) {
   throw createError({ statusCode: 404, statusMessage: 'Finding not found', fatal: true })
 }
 
 const f = computed(() => data.value!.finding)
-const related = computed(() => data.value!.relatedProjects)
 const canonical = computed(() => `${cfg.siteUrl}/findings/${slug.value}`)
 
 const sourceKind: Record<string, string> = {
@@ -91,15 +87,6 @@ useHead(() => ({
         <span>{{ sourceKind[s.type] ?? s.type }}</span>
       </li>
     </ul>
-
-    <template v-if="related.length">
-      <h2>Build on this</h2>
-      <ul class="detail__related">
-        <li v-for="p in related" :key="p.slug">
-          <NuxtLink :to="`/projects/${p.slug}`">{{ p.title }}</NuxtLink> — {{ p.tagline }}
-        </li>
-      </ul>
-    </template>
 
     <p class="detail__foot">
       Added {{ contentDate(f.added) }}<template v-if="f.updated">, updated {{ contentDate(f.updated) }}</template>.

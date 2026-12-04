@@ -13,7 +13,7 @@ useSeoMeta({
       {{ cfg.siteName }} follows one question: what are artificial intelligence and machine learning
       actually contributing to the understanding and treatment of <strong>Crohn’s disease</strong> and
       <strong>ulcerative colitis</strong>? It is an independent project, written for people living
-      with inflammatory bowel disease (IBD), the people around them, and anyone who wants to help.
+      with inflammatory bowel disease (IBD), and the people around them.
     </p>
 
     <h2>What you’ll find here</h2>
@@ -21,10 +21,6 @@ useSeoMeta({
       <li>
         <NuxtLink to="/findings">AI findings</NuxtLink>: short, plain-language summaries of real
         studies and projects, each labelled by how solid the evidence is and linked to its source.
-      </li>
-      <li>
-        <NuxtLink to="/projects">Research you can run</NuxtLink>: open computational problems that
-        someone with a laptop and public data can work on.
       </li>
       <li>
         <NuxtLink to="/news">News wire</NuxtLink>: headlines about IBD from medical publications and

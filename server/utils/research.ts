@@ -1,4 +1,4 @@
-import type { Finding, Project, UpdateStatus } from '../../shared/research'
+import type { Finding, UpdateStatus } from '../../shared/research'
 
 // Research content is plain JSON under /content, bundled into the server build
 // as Nitro server assets (see nitro.serverAssets in nuxt.config). No database:
@@ -25,20 +25,14 @@ async function readDir<T>(dir: string): Promise<T[]> {
 
 // Content only changes with a deploy, so cache for the life of the process in
 // production. In dev, re-read every time so edits show up on refresh.
-let cache: { findings: Finding[]; projects: Project[]; status: UpdateStatus } | null = null
+let cache: { findings: Finding[]; status: UpdateStatus } | null = null
 
 export async function loadResearch() {
   if (cache && !import.meta.dev) return cache
-  const [findings, projects, status] = await Promise.all([
-    readDir<Finding>('findings'),
-    readDir<Project>('projects'),
-    storage().getItem('status.json'),
-  ])
+  const [findings, status] = await Promise.all([readDir<Finding>('findings'), storage().getItem('status.json')])
   findings.sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title))
-  projects.sort((a, b) => a.order - b.order)
   cache = {
     findings,
-    projects,
     status: parse<UpdateStatus>(status) ?? { lastChecked: '', note: '' },
   }
   return cache

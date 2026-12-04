@@ -8,7 +8,7 @@ export default defineEventHandler(async (event) => {
   // The news database is optional now — the research pages must not depend on it.
   const newsTs = await newestTimestamp().catch(() => 0)
   const lastmod = new Date(newsTs || Date.now()).toISOString()
-  const { findings, projects, status } = await loadResearch()
+  const { findings, status } = await loadResearch()
   const researchMod = new Date(status.lastChecked || Date.now()).toISOString()
   const day = (ymd: string) => new Date(`${ymd}T12:00:00Z`).toISOString()
 
@@ -16,14 +16,10 @@ export default defineEventHandler(async (event) => {
   const urls: { loc: string; changefreq: string; priority: string; lastmod: string }[] = [
     { loc: base, changefreq: 'daily', priority: '1.0', lastmod: researchMod },
     { loc: `${base}/findings`, changefreq: 'daily', priority: '0.9', lastmod: researchMod },
-    { loc: `${base}/projects`, changefreq: 'weekly', priority: '0.8', lastmod: researchMod },
     { loc: `${base}/news`, changefreq: 'hourly', priority: '0.8', lastmod },
   ]
   for (const f of findings) {
     urls.push({ loc: `${base}/findings/${f.slug}`, changefreq: 'monthly', priority: '0.8', lastmod: day(f.updated ?? f.added) })
-  }
-  for (const p of projects) {
-    urls.push({ loc: `${base}/projects/${p.slug}`, changefreq: 'monthly', priority: '0.7', lastmod: day(p.updated) })
   }
 
   for (const p of staticPages) {

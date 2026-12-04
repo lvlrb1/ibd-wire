@@ -1,23 +1,20 @@
 # IBD Wire — AI Research Tracker for Crohn's & Ulcerative Colitis
 
 A sourced, plain-language tracker of how **AI and machine learning** are being applied to
-**Crohn's disease** and **ulcerative colitis**, plus open research projects people can run
-themselves. Built with **Nuxt 3 + Nitro**. The original Drudge-style headline aggregator is
-still here as the **news wire** at `/news`.
+**Crohn's disease** and **ulcerative colitis**. Built with **Nuxt 3 + Nitro**. The original
+Drudge-style headline aggregator is still here as the **news wire** at `/news`.
 
 ## The research tracker
 
 | Route | What it is |
 |-------|------------|
-| `/` | Latest findings + "Research you can run" |
+| `/` | Latest findings |
 | `/findings`, `/findings/[slug]` | Every finding, filterable by research area; one page per finding |
-| `/projects`, `/projects/[slug]` | Open computational research projects with data and tool links |
 | `/findings.xml` | RSS feed of findings |
 | `/news` | The headline aggregator (database-backed, see below) |
 
 - **Content is files, not a database.** Each finding is one JSON file in
-  [`content/findings/`](content/findings), each project one file in
-  [`content/projects/`](content/projects). Allowed values live in
+  [`content/findings/`](content/findings). Allowed values live in
   [`content/vocab.json`](content/vocab.json). The files are bundled into the server build
   (`nitro.serverAssets`) and served by [`server/utils/research.ts`](server/utils/research.ts),
   so the tracker works with no database configured. Publishing = merging to `main`.

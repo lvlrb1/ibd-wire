@@ -13,8 +13,8 @@ useSeoMeta({
       {{ cfg.siteName }} is read by people living with Crohn’s disease and ulcerative colitis, their
       families, and clinicians and researchers who follow the field. They come for two things: a
       sourced tracker of how AI is being used in IBD research, and a daily wire of IBD news. If you
-      run a patient program, telehealth service, nutrition company, clinical trial, or a research
-      tool or dataset, this is a focused place to reach them.
+      run a patient program, telehealth service, nutrition company or clinical trial, this is a
+      focused place to reach them.
     </p>
 
     <h2>Placements</h2>

@@ -26,8 +26,7 @@ useSeoMeta({
       Our summaries of scientific research are drafted with the help of AI from the papers, preprints
       and announcements they link to. We work to keep them accurate, but they may contain mistakes or
       omissions, and research findings are often preliminary and can be revised or overturned. The
-      linked original source is always the authority. Project ideas on this site are suggestions for
-      research and learning only.
+      linked original source is always the authority.
     </p>
 
     <h2>No medical advice</h2>
