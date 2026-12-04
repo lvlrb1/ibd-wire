@@ -3,6 +3,10 @@
 A step-by-step checklist to take this from local to live. Assumes the Supabase
 project already exists (it does) with the schema applied (it is).
 
+> **What needs the database.** The headlines, category and topic pages, and the crawl cron.
+> The AI-research row on the front page is built from the JSON files in `content/` and is
+> published by merging to `main`.
+
 ---
 
 ## 0. One-time prerequisites (already done ✅)

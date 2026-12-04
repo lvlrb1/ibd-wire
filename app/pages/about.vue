@@ -23,6 +23,21 @@ useSeoMeta({
       it, so they get the traffic and the credit. Our headlines come from licensed news feeds and
       public research databases such as PubMed and ScienceDaily.
     </p>
+    <h2>AI research headlines</h2>
+    <p>
+      One section of the front page follows new studies on how artificial intelligence is being used
+      in Crohn’s and colitis research. An AI research assistant checks journals and preprint servers
+      each day, and a study is listed only once it has been traced to the paper or announcement
+      itself. For these we write our own short headline and link straight to the original; we don’t
+      reproduce or summarize the study. Most of this work is early research, not an available
+      treatment.
+    </p>
+    <h2>Sources</h2>
+    <p>
+      Every site whose work appears here is listed at the foot of the front page. If you publish one
+      of them and would rather not be linked, <NuxtLink to="/contact">tell us</NuxtLink> and we’ll
+      remove it.
+    </p>
     <h2>Not medical advice</h2>
     <p>
       {{ cfg.siteName }} is a news service, not a healthcare provider. Nothing here is medical advice.

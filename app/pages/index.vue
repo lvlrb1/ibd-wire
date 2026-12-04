@@ -1,4 +1,7 @@
 <script setup lang="ts">
+import { evidenceLabel } from '~~/shared/research'
+import { contentDate } from '~/utils/format'
+
 interface Article {
   guid: string
   title: string
@@ -11,16 +14,35 @@ interface Article {
   score: number
 }
 
+interface AiItem {
+  slug: string
+  title: string
+  date: string
+  evidence: string
+  source: string
+  url: string
+}
+interface SiteLink {
+  name: string
+  url: string
+}
+
 const hasImg = (a?: Article | null) => !!a?.image_url && /^https?:\/\//i.test(a.image_url)
 
 const { public: cfg } = useRuntimeConfig()
-const { data } = await useFetch<{ splash: Article | null; featured: Article[]; latest: Article[] }>(
-  '/api/home',
-)
+const { data } = await useFetch<{
+  splash: Article | null
+  featured: Article[]
+  latest: Article[]
+  ai: AiItem[]
+  sites: SiteLink[]
+}>('/api/home')
 
 const splash = computed(() => data.value?.splash ?? null)
 const featured = computed(() => data.value?.featured ?? [])
 const latest = computed(() => data.value?.latest ?? [])
+const ai = computed(() => data.value?.ai ?? [])
+const sites = computed(() => data.value?.sites ?? [])
 
 // Distribute the latest feed across three Drudge-style columns (round-robin).
 const columns = computed<Article[][]>(() => {
@@ -94,6 +116,22 @@ useHead(() => ({
       </div>
     </section>
 
+    <!-- AI research: our own headline, linked straight to the study or announcement -->
+    <section v-if="ai.length" class="ai-row" aria-labelledby="ai-head">
+      <h2 id="ai-head" class="col-head">AI in Crohn’s &amp; colitis research</h2>
+      <div class="ai-row__grid">
+        <article v-for="f in ai" :key="f.slug" class="item">
+          <div class="item__title">
+            <a :href="f.url" target="_blank" rel="noopener nofollow">{{ f.title }}<span class="item__ext"> ↗</span></a>
+          </div>
+          <div class="item__meta">
+            <span class="item__source">{{ f.source }}</span>
+            · {{ evidenceLabel(f.evidence) }} · {{ contentDate(f.date) }}
+          </div>
+        </article>
+      </div>
+    </section>
+
     <AdSlot slot="" label="Advertisement" :min-height="90" format="horizontal" />
 
     <!-- Empty state (fresh install, crawl still running) -->
@@ -122,6 +160,16 @@ useHead(() => ({
 
     <!-- Evergreen intro: gives the front page unique, crawlable text + internal
          links to the topic hubs. Subtle by design so the Drudge look is unchanged. -->
+    <!-- Every site whose work appears on the wire, Drudge-style -->
+    <section v-if="sites.length" class="sites" aria-labelledby="sites-head">
+      <h2 id="sites-head" class="sites__head">Sources</h2>
+      <ul class="sites__list">
+        <li v-for="s in sites" :key="s.name">
+          <a :href="s.url" target="_blank" rel="noopener nofollow">{{ s.name }}</a>
+        </li>
+      </ul>
+    </section>
+
     <section class="seo-intro">
       <p>
         <strong>{{ cfg.siteName }}</strong> is a continuously updated news roundup for
@@ -136,7 +184,8 @@ useHead(() => ({
         <NuxtLink to="/topic/fda-approvals">FDA approvals</NuxtLink>,
         <NuxtLink to="/topic/clinical-trials">clinical trials</NuxtLink>,
         <NuxtLink to="/topic/diet-and-nutrition">diet and nutrition</NuxtLink>, and
-        <NuxtLink to="/topic/gut-microbiome">gut-microbiome research</NuxtLink>. Every headline links
+        <NuxtLink to="/topic/gut-microbiome">gut-microbiome research</NuxtLink>, along with new
+        studies on how AI is being used in IBD research. Every headline links
         to its original publisher. This site aggregates news and does not provide medical advice.
       </p>
     </section>

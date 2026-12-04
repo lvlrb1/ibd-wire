@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
@@ -22,6 +24,9 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    // AI-research headlines (/content/*.json) are bundled into the server build
+    // and read with useStorage('assets:research'). No database involved.
+    serverAssets: [{ baseName: 'research', dir: fileURLToPath(new URL('./content', import.meta.url)) }],
     // Enable Nitro tasks so we can run the crawler on a schedule and on demand.
     experimental: {
       tasks: true,

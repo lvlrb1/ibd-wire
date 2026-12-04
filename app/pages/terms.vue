@@ -21,6 +21,14 @@ useSeoMeta({
       content removed, email <a href="mailto:corrections@ibdwire.com">corrections@ibdwire.com</a>.
     </p>
 
+    <h2>Research headlines</h2>
+    <p>
+      Headlines in our AI research section are written by us, with the help of AI, to describe a
+      linked study or announcement. They are not the publisher’s own words and may contain mistakes.
+      Research findings are often preliminary and can be revised or overturned; the linked original
+      is always the authority.
+    </p>
+
     <h2>No medical advice</h2>
     <p>
       Content on this site is for general information only and is not medical advice, diagnosis, or

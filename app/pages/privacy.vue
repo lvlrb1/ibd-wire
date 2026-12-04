@@ -9,7 +9,7 @@ useSeoMeta({
 <template>
   <article class="prose">
     <h1>Privacy Policy</h1>
-    <p><em>Last updated: July 4, 2026</em></p>
+    <p><em>Last updated: December 4, 2026</em></p>
 
     <p>
       This Privacy Policy explains how {{ cfg.siteName }} (“we”, “us”) handles information when you
@@ -50,6 +50,13 @@ useSeoMeta({
       <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener">Google Ads Settings</a>,
       or opt out of some third-party vendors’ use of cookies at
       <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener">aboutads.info/choices</a>.
+    </p>
+
+    <h2>AI-assisted content</h2>
+    <p>
+      Headlines in our AI research section are written with the help of AI from publicly available
+      papers, preprints and announcements. That process does not use any information about you or
+      your visit, and nothing you do on this site is sent to an AI system.
     </p>
 
     <h2>Children</h2>

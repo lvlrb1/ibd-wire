@@ -1,4 +1,6 @@
 import { getFeatured, getLatest, getLatestWithImage, hasImage, type Article } from '../db/articles'
+import { loadResearch } from '../utils/research'
+import { buildSiteList } from '../utils/sites'
 
 // Composite payload for the front page. We blend two pools:
 //  - the recency-ranked "top stories" pool (often fresh Google News, no image), and
@@ -22,7 +24,15 @@ export default defineEventHandler(async () => {
   }
 
   const shown = new Set<string>([splash?.guid, ...featured.map((a) => a.guid)].filter(Boolean) as string[])
-  const latest = (await getLatest(90)).filter((a) => !shown.has(a.guid))
+  // One wider read feeds both the columns and the site list at the foot of the page.
+  const recent = await getLatest(600)
+  const latest = recent.slice(0, 90).filter((a) => !shown.has(a.guid))
 
-  return { splash, featured, latest }
+  // AI-research headlines (files under /content, newest first) sit in their own
+  // labelled row; each links straight to the study or announcement.
+  const { findings } = await loadResearch()
+  const ai = findings.slice(0, 12)
+  const sites = buildSiteList(recent, findings)
+
+  return { splash, featured, latest, ai, sites }
 })

@@ -18,3 +18,15 @@ export function longDate(d = new Date()): string {
     day: 'numeric',
   })
 }
+
+/** Format a YYYY-MM-DD content date without shifting it across time zones. */
+export function contentDate(ymd: string, opts: { month?: 'short' | 'long' } = {}): string {
+  const d = new Date(`${ymd.slice(0, 10)}T12:00:00Z`)
+  if (Number.isNaN(d.getTime())) return ymd
+  return d.toLocaleDateString('en-US', {
+    month: opts.month ?? 'short',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  })
+}

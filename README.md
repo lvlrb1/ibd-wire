@@ -4,6 +4,33 @@ A Drudge-Report-style news aggregator for **Crohn's disease** and **ulcerative c
 built with **Nuxt 3 + Nitro**. It crawls licensed news feeds and public research APIs a
 couple of times a day, self-generates its pages, is built to host ads, and is engineered for SEO.
 
+## AI research headlines
+
+One row of the front page lists new studies where AI or machine learning was applied to IBD.
+
+- **Headline + link only.** Each entry is one small JSON file in
+  [`content/findings/`](content/findings): our own headline, the journal or institution, an
+  evidence label, and a link to the paper or announcement. There is no summary or excerpt
+  field, so nothing from a source can be reproduced. The files are bundled into the server
+  build (`nitro.serverAssets`), so this row needs no database. Publishing = merging to `main`.
+- **Validated.** `npm run validate` checks every entry; `npm run validate:links` also
+  fetches every URL. `npm run build` runs the validator first, so a malformed entry fails the
+  deploy instead of breaking the site.
+- **Daily update.** A scheduled Claude task runs the playbook in
+  [`.claude/skills/update-research/SKILL.md`](.claude/skills/update-research/SKILL.md): it
+  runs [`scripts/find-candidates.mjs`](scripts/find-candidates.mjs) (PubMed + Europe PMC
+  preprints since the last run), reads the primary source of anything promising, adds at most
+  a few headlines, validates, and opens a pull request. Most runs add nothing, by design.
+  Run it by hand in Claude Code with `/update-research`.
+
+## Source list
+
+The "Sources" block at the foot of the front page lists every site whose work appears on the
+wire ([`server/utils/sites.ts`](server/utils/sites.ts)): the feeds we read, the journals
+behind the AI headlines, and each publisher of a current story. The database stores a
+publisher's name but not its home page, so a publisher that arrives through Google News
+links to its most recent story (which lands on its own site).
+
 ## How it works
 
 - **Legal by design.** We store and display only **headlines + short excerpts** and link out

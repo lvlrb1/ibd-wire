@@ -1,0 +1,8 @@
+{
+  "evidence": {
+    "peer-reviewed": "Peer-reviewed",
+    "preprint": "Preprint",
+    "conference": "Conference abstract",
+    "announcement": "Announcement"
+  }
+}

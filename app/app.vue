@@ -28,11 +28,6 @@ const siteLd = {
   '@type': 'WebSite',
   name: cfg.siteName,
   url: cfg.siteUrl,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${cfg.siteUrl}/search?q={query}`,
-    'query-input': 'required name=query',
-  },
 }
 useHead({
   script: [
