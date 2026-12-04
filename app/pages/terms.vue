@@ -9,7 +9,7 @@ useSeoMeta({
 <template>
   <article class="prose">
     <h1>Terms of Use</h1>
-    <p><em>Last updated: {{ new Date().getFullYear() }}</em></p>
+    <p><em>Last updated: December 4, 2026</em></p>
 
     <p>By using {{ cfg.siteName }} you agree to these terms.</p>
 
@@ -23,21 +23,30 @@ useSeoMeta({
 
     <h2>No medical advice</h2>
     <p>
-      Content on this site is for general information only and is not medical advice, diagnosis, or
-      treatment. Never disregard professional medical advice because of something you read here.
-      Always consult a qualified healthcare provider.
+      {{ cfg.siteName }} is a news aggregator, not a healthcare provider. Content on this site is for
+      general information only and is not medical advice, diagnosis, or treatment. Using the site
+      does not create a doctor–patient or other professional relationship. Do not start, stop, or
+      change any treatment because of something you read here, and never disregard professional
+      medical advice or delay seeking it. Always consult a qualified healthcare provider. In an
+      emergency, call 911 or your local emergency number.
+    </p>
+    <p>
+      Our full <NuxtLink to="/disclaimer">Medical Disclaimer</NuxtLink> is part of these terms.
     </p>
 
     <h2>No warranty</h2>
     <p>
       The site is provided “as is” without warranties of any kind. We do not guarantee the accuracy,
-      completeness, or timeliness of aggregated headlines.
+      completeness, or timeliness of aggregated headlines. Headlines and excerpts come from
+      third-party publishers, are selected automatically, and are not reviewed or verified by medical
+      professionals.
     </p>
 
     <h2>Limitation of liability</h2>
     <p>
       To the fullest extent permitted by law, {{ cfg.siteName }} is not liable for any damages arising
-      from your use of the site or reliance on any content.
+      from your use of the site or reliance on any content, including any health or treatment decision
+      and any content on a site we link to.
     </p>
   </article>
 </template>

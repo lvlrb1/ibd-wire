@@ -14,7 +14,7 @@ export interface Topic {
 }
 
 const track = (name: string) =>
-  `IBD Wire tracks the latest ${name} news — approvals, clinical-trial results, safety updates, and research — aggregated from trusted medical sources and refreshed twice a day.`
+  `IBD Wire tracks the latest ${name} news — approvals, clinical-trial results, safety news, and research — aggregated from news and research sources and refreshed twice a day.`
 
 export const TOPICS: Topic[] = [
   // ---- Drugs / therapies (high-intent branded searches) ----
@@ -114,7 +114,7 @@ export const TOPICS: Topic[] = [
     slug: 'diet-and-nutrition',
     label: 'Diet & Nutrition',
     terms: ['diet', 'nutrition', 'fodmap', 'probiotic', 'food', 'gluten'],
-    intro: `Diet and nutrition play a major role in managing Crohn's disease and ulcerative colitis symptoms. ${track('IBD diet and nutrition')}`,
+    intro: `Diet and nutrition are a constant subject of Crohn's disease and ulcerative colitis research and reporting. ${track('IBD diet and nutrition')}`,
   },
   {
     slug: 'surgery-and-ostomy',

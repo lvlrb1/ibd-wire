@@ -93,6 +93,11 @@ useHead(() => ({
     <header class="topic-head">
       <h1 class="topic-head__title">{{ topic.label }}</h1>
       <p class="topic-head__intro">{{ topic.intro }}</p>
+      <p class="topic-head__note">
+        News coverage only. This page is not prescribing information and is not a recommendation for
+        or against any treatment. Ask your doctor or pharmacist before making any change.
+        <NuxtLink to="/disclaimer">Medical disclaimer</NuxtLink>
+      </p>
     </header>
 
     <AdSlot slot="" label="Advertisement" :min-height="90" format="horizontal" />
@@ -141,6 +146,15 @@ useHead(() => ({
   margin: 0 auto;
   line-height: 1.5;
 }
+.topic-head__note {
+  font-family: var(--sans);
+  font-size: 12.5px;
+  color: var(--muted);
+  max-width: 760px;
+  margin: 8px auto 0;
+  line-height: 1.5;
+}
+.topic-head__note a { color: var(--brand); }
 .related { border-top: 3px double var(--ink); margin-top: 18px; padding-top: 14px; text-align: center; }
 .related__head {
   font-family: var(--sans);
