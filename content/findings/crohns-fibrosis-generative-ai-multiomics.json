@@ -1,0 +1,35 @@
+{
+  "slug": "crohns-fibrosis-generative-ai-multiomics",
+  "title": "Analysis of public data suggests bowel scarring in Crohn's is a reshaped form of inflammation, not a separate process",
+  "date": "2026-08-04",
+  "added": "2026-12-04",
+  "area": "genetics",
+  "evidence": "peer-reviewed",
+  "institutions": [
+    "University of Birmingham Dubai",
+    "University of Birmingham",
+    "University Hospitals Birmingham NHS Foundation Trust",
+    "King Faisal Specialist Hospital & Research Centre"
+  ],
+  "summary": "Fibrosis, the scarring that narrows the bowel and often leads to surgery, is one of the hardest parts of Crohn's to predict or treat. This team re-analysed existing public datasets of gut tissue gene activity (176 samples without IBD, 187 from Crohn's and 85 from fibrotic Crohn's, as reported in the abstract) together with gut bacteria data. They found 43 genes shared between ordinary and fibrotic Crohn's, grouped around immune activation, disrupted metabolism in the gut lining, and a weakened gut barrier. Fibrotic samples also had fewer of the bacteria that make short-chain fatty acids. The authors conclude that fibrosis looks like a reconfigured inflammatory condition.",
+  "aiRole": "Three machine-learning methods were used to pick out the genes that best separate disease stages; the 43 genes are those all three agreed on. A large language model (GPT-4.1-mini) was also used to help generate synthetic gene-expression profiles to enlarge the small fibrosis dataset.",
+  "whyItMatters": "If scarring is a continuation of inflammation in a different form, the genes involved could become early warning markers, and treating inflammation differently might one day help prevent strictures.",
+  "caveats": "This was entirely computational, using data collected by others at a single point in time, with no new patients or lab experiments. The models' ability to predict fibrosis after the synthetic data was added was tested on synthetic profiles rather than on real patients held back for testing, so it is not yet known how well it works in practice. The genes are candidates, not validated tests.",
+  "sources": [
+    {
+      "label": "Frontiers in Artificial Intelligence",
+      "url": "https://doi.org/10.3389/frai.2026.1881820",
+      "type": "paper"
+    },
+    {
+      "label": "PubMed record",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42614810/",
+      "type": "paper"
+    },
+    {
+      "label": "University of Birmingham",
+      "url": "https://www.birmingham.ac.uk/news/2026/ai-helps-to-open-new-routes-to-earlier-diagnosis-and-treatment-of-crohns-disease",
+      "type": "press"
+    }
+  ]
+}

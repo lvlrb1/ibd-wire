@@ -1,0 +1,17 @@
+{
+  "areas": {
+    "genetics": "Genetics & disease mechanisms",
+    "diagnostics": "Diagnosis & imaging",
+    "precision": "Subtypes & treatment matching",
+    "drug-discovery": "Drug discovery & repurposing",
+    "microbiome": "Microbiome",
+    "patient-data": "Patient records & reported outcomes"
+  },
+  "evidence": {
+    "peer-reviewed": "Peer-reviewed study",
+    "preprint": "Preprint — not yet peer-reviewed",
+    "conference": "Conference abstract",
+    "announcement": "Announcement — no results yet"
+  },
+  "sourceTypes": ["paper", "preprint", "press", "news", "dataset", "code", "docs"]
+}

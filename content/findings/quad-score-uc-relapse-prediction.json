@@ -1,0 +1,29 @@
+{
+  "slug": "quad-score-uc-relapse-prediction",
+  "title": "An AI measure of how much of the colon is inflamed modestly predicted relapse in ulcerative colitis remission",
+  "date": "2026-07-07",
+  "added": "2026-12-04",
+  "area": "precision",
+  "evidence": "peer-reviewed",
+  "institutions": [
+    "Showa Medical University Northern Yokohama Hospital",
+    "Institute of Science Tokyo",
+    "Keio University"
+  ],
+  "summary": "Standard colonoscopy scores for ulcerative colitis record the worst-looking spot, not how widespread the inflammation is. A Japanese team built an AI score called QUAD that rates each quarter of an image and adds them up to a total from 0 to 12, trained on 84,743 images from 998 patients. They then followed patients who were in clinical remission for 24 months. Relapse occurred in 19.4% of those with a QUAD score of 4 or more, compared with 5.2% of those below 4. Inflammation in the last stretch of the colon was the most informative.",
+  "aiRole": "A deep-learning model scored inflammation in each quadrant of every endoscopy image, and an automated version analysed full-length procedure videos to estimate how much of the colon was affected.",
+  "whyItMatters": "People who feel well can still have inflammation that predicts a flare. A consistent, automatic measure of its extent could help decide who needs closer follow-up while in remission.",
+  "caveats": "The score's overall ability to separate who would relapse was modest (AUC 0.67, where 0.5 is chance and 1.0 is perfect), so it cannot predict an individual's course on its own. Several authors report fees from an endoscope maker and ownership interest in a medical software company.",
+  "sources": [
+    {
+      "label": "Journal of Crohn's and Colitis",
+      "url": "https://doi.org/10.1093/ecco-jcc/jjag115",
+      "type": "paper"
+    },
+    {
+      "label": "PubMed record",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42531703/",
+      "type": "paper"
+    }
+  ]
+}

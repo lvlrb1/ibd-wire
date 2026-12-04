@@ -1,0 +1,53 @@
+{
+  "slug": "patient-reported-outcomes",
+  "order": 3,
+  "title": "Make patient diaries usable for research",
+  "tagline": "An open, privacy-first way to turn free-text symptom logs into structured data researchers can use.",
+  "problem": "People with IBD record enormous detail about diet, stress, sleep, flares and medication timing, in notes apps, diaries and messages to their care team. Almost none of it reaches research because it is free text with no shared structure. Language models are good at this kind of extraction, but there is no open schema or public benchmark for IBD symptom data, so every team starts from zero.",
+  "steps": [
+    "Draft a JSON schema for an IBD diary entry: stool frequency and form, pain, bleeding, urgency, fatigue, foods, medication and timing, mapped to items that established questionnaires already use.",
+    "Write a set of synthetic diary entries by hand, covering the messy ways people really write, and label them. Do not use real patient text.",
+    "Measure how well different models fill the schema from the text, including small open-weight models that can run on the patient's own device.",
+    "Record where models invent details that were not written. In a health context that failure matters more than a missed field.",
+    "Publish the schema, the synthetic benchmark and the scores, and map the output to clinical data standards so research teams can adopt it."
+  ],
+  "resources": [
+    {
+      "label": "PROMIS measures",
+      "url": "https://www.healthmeasures.net/explore-measurement-systems/promis",
+      "note": "Validated patient-reported outcome item banks to align diary fields with."
+    },
+    {
+      "label": "HL7 FHIR",
+      "url": "https://hl7.org/fhir/",
+      "note": "The standard for exchanging health data; Observation and QuestionnaireResponse are the relevant resources."
+    },
+    {
+      "label": "OMOP Common Data Model",
+      "url": "https://ohdsi.github.io/CommonDataModel/",
+      "note": "Common format used by observational research networks."
+    },
+    {
+      "label": "Microsoft Presidio",
+      "url": "https://github.com/microsoft/presidio",
+      "note": "Open-source detection and removal of personal identifiers in text."
+    },
+    {
+      "label": "ClinicalTrials.gov API",
+      "url": "https://clinicaltrials.gov/data-api/api",
+      "note": "See which outcome measures current IBD trials actually collect."
+    }
+  ],
+  "skills": [
+    "Python",
+    "LLM APIs",
+    "Schema design"
+  ],
+  "effort": "A few weekends for schema and benchmark",
+  "caution": "Health diaries are among the most sensitive data there is. Build and test with synthetic text only, keep processing on the user's device where possible, and never collect real entries without informed consent and proper ethical review.",
+  "relatedFindings": [
+    "llm-chart-review-ibd-database",
+    "southampton-ai-clinical-notes-genomics"
+  ],
+  "updated": "2026-12-04"
+}

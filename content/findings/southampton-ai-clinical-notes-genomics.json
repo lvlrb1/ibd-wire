@@ -1,0 +1,24 @@
+{
+  "slug": "southampton-ai-clinical-notes-genomics",
+  "title": "New project will use AI to turn IBD clinical notes into data that can be combined with patients' genetics",
+  "date": "2026-10-01",
+  "added": "2026-12-04",
+  "area": "precision",
+  "evidence": "announcement",
+  "institutions": [
+    "University of Southampton",
+    "Icahn School of Medicine at Mount Sinai",
+    "Berlin Institute of Health at Charité"
+  ],
+  "summary": "The University of Southampton announced more than $3.3 million in funding from the Helmsley Charitable Trust for a project on precision medicine in IBD. Much of what doctors know about a patient sits in free-text notes that computers cannot easily analyse. The team plans to use AI to convert those notes into structured data and link it with genomic data, working with collaborators at Mount Sinai in New York and in Berlin. The stated goal is to find more precise diagnoses that better guide treatment, drawing on a Southampton cohort of more than 2,000 patients, including over 800 children.",
+  "aiRole": "AI will be used to read clinical notes and convert them into machine-readable data that can be analysed alongside each patient's genetic information. The announcement does not specify which models will be used.",
+  "whyItMatters": "Crohn's and colitis are broad labels that cover people with different underlying causes. Linking detailed clinical histories to genetics at scale is one route to telling those groups apart and matching them to treatments.",
+  "caveats": "This is a funding announcement. The work is just beginning and there are no results, no published methods and no tool available to patients or doctors.",
+  "sources": [
+    {
+      "label": "University of Southampton",
+      "url": "https://www.southampton.ac.uk/medicine/news/2026/10/southampton-researchers-awarded-over-33-million-to-advance-precision-medicine-for-inflammatory-bowel-disease.page",
+      "type": "press"
+    }
+  ]
+}

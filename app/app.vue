@@ -3,7 +3,7 @@ const { public: cfg } = useRuntimeConfig()
 
 // Baseline site-wide SEO. Pages override title/description via useSeoMeta.
 useHead({
-  titleTemplate: (t) => (t ? `${t} | ${cfg.siteName}` : `${cfg.siteName} — Crohn’s & Ulcerative Colitis News`),
+  titleTemplate: (t) => (t ? `${t} | ${cfg.siteName}` : `${cfg.siteName} — AI Research in Crohn’s & Ulcerative Colitis`),
   htmlAttrs: { lang: 'en' },
 })
 
@@ -28,11 +28,6 @@ const siteLd = {
   '@type': 'WebSite',
   name: cfg.siteName,
   url: cfg.siteUrl,
-  potentialAction: {
-    '@type': 'SearchAction',
-    target: `${cfg.siteUrl}/search?q={query}`,
-    'query-input': 'required name=query',
-  },
 }
 useHead({
   script: [

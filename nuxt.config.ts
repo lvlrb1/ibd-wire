@@ -1,3 +1,5 @@
+import { fileURLToPath } from 'node:url'
+
 // https://nuxt.com/docs/api/configuration/nuxt-config
 export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
@@ -12,7 +14,7 @@ export default defineNuxtConfig({
     public: {
       siteUrl: process.env.SITE_URL || 'http://localhost:3000',
       siteName: 'IBD Wire',
-      siteTagline: 'The latest Crohn’s disease & ulcerative colitis news, all in one place.',
+      siteTagline: 'Tracking how AI is being used to understand and treat Crohn’s disease & ulcerative colitis.',
       // Your Google AdSense publisher id, e.g. "ca-pub-1234567890123456". Empty = ads disabled.
       adsenseClient: process.env.ADSENSE_CLIENT || '',
       // PostHog analytics. Empty key = analytics disabled.
@@ -22,6 +24,9 @@ export default defineNuxtConfig({
   },
 
   nitro: {
+    // The research tracker's content (/content/*.json) is bundled into the server
+    // build and read with useStorage('assets:research'). No database involved.
+    serverAssets: [{ baseName: 'research', dir: fileURLToPath(new URL('./content', import.meta.url)) }],
     // Enable Nitro tasks so we can run the crawler on a schedule and on demand.
     experimental: {
       tasks: true,

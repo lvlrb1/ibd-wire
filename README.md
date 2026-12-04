@@ -1,10 +1,39 @@
-# IBD Wire — Crohn's & Ulcerative Colitis News Aggregator
+# IBD Wire — AI Research Tracker for Crohn's & Ulcerative Colitis
 
-A Drudge-Report-style news aggregator for **Crohn's disease** and **ulcerative colitis**,
-built with **Nuxt 3 + Nitro**. It crawls licensed news feeds and public research APIs a
-couple of times a day, self-generates its pages, is built to host ads, and is engineered for SEO.
+A sourced, plain-language tracker of how **AI and machine learning** are being applied to
+**Crohn's disease** and **ulcerative colitis**, plus open research projects people can run
+themselves. Built with **Nuxt 3 + Nitro**. The original Drudge-style headline aggregator is
+still here as the **news wire** at `/news`.
 
-## How it works
+## The research tracker
+
+| Route | What it is |
+|-------|------------|
+| `/` | Latest findings + "Research you can run" |
+| `/findings`, `/findings/[slug]` | Every finding, filterable by research area; one page per finding |
+| `/projects`, `/projects/[slug]` | Open computational research projects with data and tool links |
+| `/findings.xml` | RSS feed of findings |
+| `/news` | The headline aggregator (database-backed, see below) |
+
+- **Content is files, not a database.** Each finding is one JSON file in
+  [`content/findings/`](content/findings), each project one file in
+  [`content/projects/`](content/projects). Allowed values live in
+  [`content/vocab.json`](content/vocab.json). The files are bundled into the server build
+  (`nitro.serverAssets`) and served by [`server/utils/research.ts`](server/utils/research.ts),
+  so the tracker works with no database configured. Publishing = merging to `main`.
+- **Every entry is validated.** `npm run validate` checks every file's shape, dates,
+  vocabulary and links-to-a-primary-source rule; `npm run validate:links` also fetches every
+  URL. `npm run build` runs the validator first, so a malformed entry fails the deploy instead
+  of breaking the site.
+- **Daily update.** A scheduled Claude task runs the playbook in
+  [`.claude/skills/update-research/SKILL.md`](.claude/skills/update-research/SKILL.md):
+  it runs [`scripts/find-candidates.mjs`](scripts/find-candidates.mjs) (PubMed + Europe PMC
+  preprints since the last run), reads the primary source of anything promising, writes at
+  most a few new findings, validates, and publishes. Most runs add nothing, by design. The
+  playbook holds the inclusion bar and the writing rules; edit it to change what gets
+  published. You can run it by hand in Claude Code with `/update-research`.
+
+## How the news wire works
 
 - **Legal by design.** We store and display only **headlines + short excerpts** and link out
   to the original publisher — exactly how Drudge operates. We never republish full articles.

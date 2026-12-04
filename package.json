@@ -2,15 +2,17 @@
   "name": "crohns-news",
   "version": "0.1.0",
   "private": true,
-  "description": "IBD Wire — a Drudge-style news aggregator for Crohn's disease and ulcerative colitis.",
+  "description": "IBD Wire — a sourced tracker of AI research in Crohn's disease and ulcerative colitis, plus a news wire.",
   "type": "module",
   "scripts": {
-    "build": "nuxt build",
+    "build": "node scripts/validate-content.mjs && nuxt build",
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
-    "crawl": "nuxt task run crawl"
+    "crawl": "nuxt task run crawl",
+    "validate": "node scripts/validate-content.mjs",
+    "validate:links": "node scripts/validate-content.mjs --links"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.110.0",
