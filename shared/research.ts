@@ -1,38 +1,26 @@
-// Types + vocabulary for the AI-research tracker. The content itself lives as
-// one JSON file per entry under /content (written by the scheduled update task,
-// checked by scripts/validate-content.mjs). The vocabulary is a JSON file so the
-// validator, the site, and the update task all read the same allowed values.
+// AI-research headlines shown on the wire. Each one is a small JSON file under
+// /content/findings (written by the scheduled update task and checked by
+// scripts/validate-content.mjs): our own headline plus a link to the original
+// study or announcement. We never store or show text from the source itself.
 import vocab from '../content/vocab.json'
 
-export type AreaSlug = keyof typeof vocab.areas
-export type EvidenceSlug = keyof typeof vocab.evidence
-
-export const AREAS = vocab.areas as Record<string, string>
 export const EVIDENCE = vocab.evidence as Record<string, string>
-
-export interface SourceLink {
-  label: string
-  url: string
-  type: string
-}
 
 export interface Finding {
   slug: string
+  /** Our own plain-language headline. */
   title: string
   /** Date the work was published or announced (YYYY-MM-DD). */
   date: string
   /** Date this entry was added to the site (YYYY-MM-DD). */
   added: string
-  updated?: string
-  area: AreaSlug
-  evidence: EvidenceSlug
-  institutions: string[]
-  summary: string
-  aiRole: string
-  whyItMatters: string
-  caveats: string
-  sources: SourceLink[]
-  featured?: boolean
+  evidence: string
+  /** Journal or institution that published it. */
+  source: string
+  /** Link to the paper, preprint or announcement itself. */
+  url: string
+  /** Home page of that journal or institution, for the site list. */
+  site: string
 }
 
 export interface UpdateStatus {
@@ -41,5 +29,4 @@ export interface UpdateStatus {
   note: string
 }
 
-export const areaLabel = (slug: string) => AREAS[slug] ?? slug
 export const evidenceLabel = (slug: string) => EVIDENCE[slug] ?? slug

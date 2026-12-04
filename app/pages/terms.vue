@@ -21,12 +21,12 @@ useSeoMeta({
       content removed, email <a href="mailto:corrections@ibdwire.com">corrections@ibdwire.com</a>.
     </p>
 
-    <h2>Research summaries</h2>
+    <h2>Research headlines</h2>
     <p>
-      Our summaries of scientific research are drafted with the help of AI from the papers, preprints
-      and announcements they link to. We work to keep them accurate, but they may contain mistakes or
-      omissions, and research findings are often preliminary and can be revised or overturned. The
-      linked original source is always the authority.
+      Headlines in our AI research section are written by us, with the help of AI, to describe a
+      linked study or announcement. They are not the publisher’s own words and may contain mistakes.
+      Research findings are often preliminary and can be revised or overturned; the linked original
+      is always the authority.
     </p>
 
     <h2>No medical advice</h2>
@@ -39,7 +39,7 @@ useSeoMeta({
     <h2>No warranty</h2>
     <p>
       The site is provided “as is” without warranties of any kind. We do not guarantee the accuracy,
-      completeness, or timeliness of research summaries or aggregated headlines.
+      completeness, or timeliness of aggregated headlines.
     </p>
 
     <h2>Limitation of liability</h2>

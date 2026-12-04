@@ -3,28 +3,8 @@
   "title": "AI-assisted reading of capsule endoscopy found more small-bowel ulcers and erosions, with more false alarms",
   "date": "2025-11-05",
   "added": "2026-12-04",
-  "area": "diagnostics",
   "evidence": "peer-reviewed",
-  "institutions": [
-    "São João University Hospital, Porto",
-    "Hospital Senhora da Oliveira, Guimarães",
-    "Hospitals in Madrid",
-    "University of South Alabama"
-  ],
-  "summary": "A capsule endoscopy is a swallowed camera that films the small bowel, producing hours of video a doctor has to review. This study tested an AI model that flags ulcers and erosions on 259 exams from centres in Europe and the United States, using two different capsule brands. Compared with an expert panel's verdict, standard reading caught 69.6% of affected patients and AI-assisted reading caught 90.2%. The trade-off was more false positives: specificity fell from 99.4% to 84.4%. Overall accuracy was similar, at 88.8% for standard reading and 86.5% with AI. The median time to report an exam with AI assistance was 172 seconds.",
-  "aiRole": "A deep-learning model scanned each capsule video and highlighted frames likely to show ulcers or erosions. A physician then reviewed the highlighted frames and made the final call.",
-  "whyItMatters": "Small-bowel Crohn's is easy to miss, and missed inflammation delays diagnosis and treatment. A tool that helps readers catch more lesions in a few minutes could make capsule exams more reliable and more widely available.",
-  "caveats": "Higher sensitivity came with lower specificity, so more people without lesions were flagged. The published abstract does not report how long standard reading took, so the size of the time saving is not stated. The study measured detection, not whether patients did better as a result.",
-  "sources": [
-    {
-      "label": "Clinical Gastroenterology and Hepatology",
-      "url": "https://doi.org/10.1016/j.cgh.2025.09.036",
-      "type": "paper"
-    },
-    {
-      "label": "PubMed record",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41076040/",
-      "type": "paper"
-    }
-  ]
+  "source": "Clinical Gastroenterology and Hepatology",
+  "url": "https://doi.org/10.1016/j.cgh.2025.09.036",
+  "site": "https://www.cghjournal.org/"
 }

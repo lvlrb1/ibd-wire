@@ -75,51 +75,33 @@ function loadDir(dir) {
     .filter((x) => x.data)
 }
 
-// ---- Findings ---------------------------------------------------------------
+// ---- Findings (headline + link only) -------------------------------------------
 const findings = loadDir('findings')
 const urls = [] // { file, url }
+const seenUrls = new Map()
 
 for (const { file, slug, data: f } of findings) {
-  checkKeys(
-    file,
-    f,
-    ['slug', 'title', 'date', 'added', 'area', 'evidence', 'institutions', 'summary', 'aiRole', 'whyItMatters', 'caveats', 'sources'],
-    ['updated', 'featured'],
-  )
+  // Deliberately no summary or excerpt fields: the site shows our own headline
+  // and links out. Text taken from a paper or press release has nowhere to go.
+  checkKeys(file, f, ['slug', 'title', 'date', 'added', 'evidence', 'source', 'url', 'site'])
   if (f.slug !== slug) err(file, `"slug" (${f.slug}) must match the file name`)
   if (!SLUG.test(slug)) err(file, 'file name must be lowercase-kebab-case')
   checkText(file, f, 'title', 20, 140)
-  checkText(file, f, 'summary', 120, 900)
-  checkText(file, f, 'aiRole', 40, 600)
-  checkText(file, f, 'whyItMatters', 40, 600)
-  checkText(file, f, 'caveats', 40, 600)
+  checkText(file, f, 'source', 2, 80)
   for (const k of ['date', 'added']) {
     if (!isDate(f[k])) err(file, `"${k}" must be a real date as YYYY-MM-DD`)
     else if (f[k] > today) err(file, `"${k}" (${f[k]}) is in the future`)
   }
-  if ('updated' in f && !isDate(f.updated)) err(file, '"updated" must be YYYY-MM-DD')
   if (isDate(f.date) && isDate(f.added) && f.date > f.added) err(file, '"date" is later than "added"')
-  if (!(f.area in vocab.areas)) err(file, `"area" must be one of: ${Object.keys(vocab.areas).join(', ')}`)
   if (!(f.evidence in vocab.evidence)) err(file, `"evidence" must be one of: ${Object.keys(vocab.evidence).join(', ')}`)
-  if ('featured' in f && typeof f.featured !== 'boolean') err(file, '"featured" must be true or false')
-  if (!Array.isArray(f.institutions) || !f.institutions.length || !f.institutions.every(isText))
-    err(file, '"institutions" must be a non-empty list of names')
-
-  if (!Array.isArray(f.sources) || !f.sources.length) {
-    err(file, '"sources" needs at least one link')
-  } else {
-    f.sources.forEach((s, i) => {
-      if (!s || typeof s !== 'object') return err(file, `sources[${i}] must be an object`)
-      checkKeys(file, s, ['label', 'url', 'type'])
-      if (!isText(s.label)) err(file, `sources[${i}].label is empty`)
-      if (!isHttps(s.url)) err(file, `sources[${i}].url must be an https:// link`)
-      if (!vocab.sourceTypes.includes(s.type)) err(file, `sources[${i}].type must be one of: ${vocab.sourceTypes.join(', ')}`)
-      if (isHttps(s.url) && (!addedSince || (f.added || '') >= addedSince)) urls.push({ file, url: s.url })
-    })
-    // A claim about research needs the research itself, not only coverage of it.
-    const primary = f.sources.some((s) => ['paper', 'preprint'].includes(s?.type))
-    if (['peer-reviewed', 'preprint'].includes(f.evidence) && !primary)
-      err(file, `evidence is "${f.evidence}" but no source has type "paper" or "preprint"`)
+  for (const k of ['url', 'site']) if (!isHttps(f[k])) err(file, `"${k}" must be an https:// link`)
+  if (isHttps(f.url)) {
+    if (seenUrls.has(f.url)) err(file, `"url" is already used by ${seenUrls.get(f.url)}`)
+    else seenUrls.set(f.url, file)
+  }
+  if (!addedSince || (f.added || '') >= addedSince) {
+    if (isHttps(f.url)) urls.push({ file, url: f.url })
+    if (isHttps(f.site)) urls.push({ file, url: f.site })
   }
 }
 

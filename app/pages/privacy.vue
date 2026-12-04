@@ -54,7 +54,7 @@ useSeoMeta({
 
     <h2>AI-assisted content</h2>
     <p>
-      The research summaries on this site are drafted with the help of AI from publicly available
+      Headlines in our AI research section are written with the help of AI from publicly available
       papers, preprints and announcements. That process does not use any information about you or
       your visit, and nothing you do on this site is sent to an AI system.
     </p>

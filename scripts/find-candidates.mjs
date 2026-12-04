@@ -35,7 +35,7 @@ const ymd = (d, sep) => d.toISOString().slice(0, 10).replaceAll('-', sep)
 // ---- What we have already published -------------------------------------------
 const known = readdirSync(join(root, 'findings'))
   .filter((f) => f.endsWith('.json'))
-  .flatMap((f) => JSON.parse(readFileSync(join(root, 'findings', f), 'utf8')).sources.map((s) => s.url.toLowerCase()))
+  .map((f) => JSON.parse(readFileSync(join(root, 'findings', f), 'utf8')).url.toLowerCase())
 const alreadyHave = (c) =>
   known.some(
     (u) =>

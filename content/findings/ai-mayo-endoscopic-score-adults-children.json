@@ -3,26 +3,8 @@
   "title": "AI graded ulcerative colitis severity from colonoscopy images about as consistently as experts, in adults and children",
   "date": "2026-08-05",
   "added": "2026-12-04",
-  "area": "diagnostics",
   "evidence": "peer-reviewed",
-  "institutions": [
-    "Emory University",
-    "Georgia Institute of Technology"
-  ],
-  "summary": "Doctors grade ulcerative colitis during colonoscopy with the Mayo Endoscopic Score, from 0 (normal) to 3 (severe), but two doctors often score the same bowel differently. Researchers trained an AI model on 11,276 images from 564 adults in Turkey and tested it on separate groups: 308 adults in China and 80 children in the United States. For telling remission from active disease, it scored an AUC of 0.95 to 0.98 across the three groups, where 1.0 is perfect. For the full four-level grade, its agreement with experts (0.81 to 0.85 on a 0-to-1 scale) was close to how well experts agreed with each other (0.88).",
-  "aiRole": "Image-recognition neural networks were trained to assign a Mayo score to each colonoscopy image. Additional processing corrected image artifacts and adjusted for differences between hospitals' equipment so the model would work on images from elsewhere.",
-  "whyItMatters": "Consistent scoring matters for treatment decisions and for clinical trials. Many earlier tools were tested only where they were built; this one held up on images from different countries and on children, who are rarely included.",
-  "caveats": "All testing was on stored still images, not live during procedures, and the children's group was small (113 images from 80 children). The authors say prospective multi-centre testing is needed before routine clinical use.",
-  "sources": [
-    {
-      "label": "Journal of Crohn's and Colitis",
-      "url": "https://doi.org/10.1093/ecco-jcc/jjag122",
-      "type": "paper"
-    },
-    {
-      "label": "PubMed record",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42611818/",
-      "type": "paper"
-    }
-  ]
+  "source": "Journal of Crohn's and Colitis",
+  "url": "https://doi.org/10.1093/ecco-jcc/jjag122",
+  "site": "https://academic.oup.com/ecco-jcc"
 }

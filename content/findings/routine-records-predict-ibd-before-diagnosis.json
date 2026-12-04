@@ -3,26 +3,8 @@
   "title": "Routine blood tests and health records gave a modest early signal of Crohn's up to two years before diagnosis",
   "date": "2026-10-09",
   "added": "2026-12-04",
-  "area": "patient-data",
   "evidence": "peer-reviewed",
-  "institutions": [
-    "Tel Aviv University",
-    "Maccabi Health Services"
-  ],
-  "summary": "People with IBD often wait a long time for a diagnosis. Researchers used the electronic records of 81,960 people in an Israeli health system, 21,695 of whom had IBD, to see whether ordinary information such as routine lab tests, body mass index, age and other conditions could flag who would later be diagnosed. For Crohn's disease, the models scored an AUROC of 0.71 to 0.75 up to two years ahead, where 0.5 is chance and 1.0 is perfect. For ulcerative colitis the signal was weaker, at 0.62 to 0.64. People in the top tenth of predicted risk were about three times as likely to go on to develop IBD.",
-  "aiRole": "The team trained Explainable Boosting Machines, a type of machine-learning model designed so that people can see how each input, such as a particular blood test, contributes to the predicted risk.",
-  "whyItMatters": "Because it uses data health systems already collect, an approach like this could in principle prompt earlier investigation of people at higher risk without any new test.",
-  "caveats": "The accuracy is modest and this is not a diagnostic test: most people flagged as higher risk would not develop IBD. The study looked back at existing records from one health system, so it has not been shown to shorten time to diagnosis in practice.",
-  "sources": [
-    {
-      "label": "Journal of Crohn's and Colitis",
-      "url": "https://doi.org/10.1093/ecco-jcc/jjag166",
-      "type": "paper"
-    },
-    {
-      "label": "PubMed record",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42976275/",
-      "type": "paper"
-    }
-  ]
+  "source": "Journal of Crohn's and Colitis",
+  "url": "https://doi.org/10.1093/ecco-jcc/jjag166",
+  "site": "https://academic.oup.com/ecco-jcc"
 }

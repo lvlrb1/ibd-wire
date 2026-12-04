@@ -14,10 +14,5 @@ const today = longDate()
       <p class="masthead__tagline">{{ cfg.siteTagline }}</p>
       <p class="masthead__date">{{ today }}</p>
     </div>
-    <nav class="container nav" aria-label="Main">
-      <NuxtLink to="/findings">AI findings</NuxtLink>
-      <NuxtLink to="/news">News wire</NuxtLink>
-      <NuxtLink to="/about">About</NuxtLink>
-    </nav>
   </header>
 </template>

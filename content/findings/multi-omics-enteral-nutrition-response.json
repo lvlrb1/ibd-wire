@@ -3,27 +3,8 @@
   "title": "Early model used blood and stool chemistry to predict which children with Crohn's would respond to a liquid-only diet",
   "date": "2026-08-01",
   "added": "2026-12-04",
-  "area": "precision",
   "evidence": "peer-reviewed",
-  "institutions": [
-    "Shaare Zedek Medical Center",
-    "Hebrew University of Jerusalem",
-    "Tel Aviv University"
-  ],
-  "summary": "Exclusive enteral nutrition, a liquid formula diet taken for several weeks, is a first treatment for many children with Crohn's, but it does not work for everyone and is hard to follow. Researchers measured small molecules and fats in blood and stool, along with gut bacteria, in 50 newly diagnosed children before they started; 34 of them (68%) responded. A model combining these measurements was then tested on a separate group of 21 patients, where it scored an AUROC of 0.81, with 0.5 being chance and 1.0 perfect. Adding clinical and endoscopy findings did not improve it.",
-  "aiRole": "A random-forest machine-learning model was trained on the combined metabolite, lipid and microbiome measurements after a feature-selection step picked out the most informative ones.",
-  "whyItMatters": "Knowing in advance who is unlikely to respond could spare some children weeks on a demanding diet and move them to another treatment sooner.",
-  "caveats": "The authors call this a proof of concept. Both groups were small, and the range of uncertainty around the test-group result is wide (0.6 to 1.0). The measurements involved are not routine clinical tests.",
-  "sources": [
-    {
-      "label": "Inflammatory Bowel Diseases",
-      "url": "https://doi.org/10.1093/ibd/izag060",
-      "type": "paper"
-    },
-    {
-      "label": "PubMed record",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/42086326/",
-      "type": "paper"
-    }
-  ]
+  "source": "Inflammatory Bowel Diseases",
+  "url": "https://doi.org/10.1093/ibd/izag060",
+  "site": "https://academic.oup.com/ibdjournal"
 }

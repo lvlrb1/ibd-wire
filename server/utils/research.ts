@@ -1,8 +1,8 @@
 import type { Finding, UpdateStatus } from '../../shared/research'
 
-// Research content is plain JSON under /content, bundled into the server build
-// as Nitro server assets (see nitro.serverAssets in nuxt.config). No database:
-// the scheduled update task edits these files and a deploy publishes them.
+// AI-research headlines are plain JSON under /content, bundled into the server
+// build as Nitro server assets (see nitro.serverAssets in nuxt.config). No
+// database: the scheduled update task edits these files and a deploy publishes them.
 const storage = () => useStorage('assets:research')
 
 function parse<T>(raw: unknown): T | null {

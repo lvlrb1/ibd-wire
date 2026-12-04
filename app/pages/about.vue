@@ -2,7 +2,7 @@
 const { public: cfg } = useRuntimeConfig()
 useSeoMeta({
   title: 'About',
-  description: `About ${cfg.siteName}: how we track AI research in Crohn’s disease and ulcerative colitis, where the information comes from, and how it is checked.`,
+  description: `About ${cfg.siteName}, a news aggregator for Crohn’s disease and ulcerative colitis.`,
 })
 </script>
 
@@ -10,59 +10,41 @@ useSeoMeta({
   <article class="prose">
     <h1>About {{ cfg.siteName }}</h1>
     <p>
-      {{ cfg.siteName }} follows one question: what are artificial intelligence and machine learning
-      actually contributing to the understanding and treatment of <strong>Crohn’s disease</strong> and
-      <strong>ulcerative colitis</strong>? It is an independent project, written for people living
-      with inflammatory bowel disease (IBD), and the people around them.
+      {{ cfg.siteName }} is an independent news aggregator focused entirely on
+      <strong>Crohn’s disease</strong> and <strong>ulcerative colitis</strong> — the two main forms of
+      inflammatory bowel disease (IBD). We scan trusted medical publications, research feeds, and
+      science news several times a day and pull the most relevant headlines into one fast,
+      no-nonsense page.
     </p>
-
-    <h2>What you’ll find here</h2>
-    <ul>
-      <li>
-        <NuxtLink to="/findings">AI findings</NuxtLink>: short, plain-language summaries of real
-        studies and projects, each labelled by how solid the evidence is and linked to its source.
-      </li>
-      <li>
-        <NuxtLink to="/news">News wire</NuxtLink>: headlines about IBD from medical publications and
-        research feeds, linked straight to the original publisher.
-      </li>
-    </ul>
-
-    <h2>How the research tracker is updated</h2>
+    <h2>How it works</h2>
     <p>
-      An AI research assistant checks for new work every day. It searches journals, preprint servers
-      and university announcements for studies where AI was applied to IBD, reads the original
-      source, and drafts a summary. An entry is only published when it can be tied to a primary
-      source such as the paper or preprint itself, and every number in a summary has to appear in
-      that source. On most days nothing new qualifies, and nothing is added.
+      We aggregate <em>headlines and short excerpts</em> and link straight to the original publisher —
+      we never republish full articles. Every story you click takes you to the source that reported
+      it, so they get the traffic and the credit. Our headlines come from licensed news feeds and
+      public research databases such as PubMed and ScienceDaily.
     </p>
+    <h2>AI research headlines</h2>
     <p>
-      Each finding carries an evidence label. A <strong>peer-reviewed study</strong> has been checked
-      by other scientists. A <strong>preprint</strong> has not. An <strong>announcement</strong>
-      means work has started and there are no results to report yet. Every entry also has a
-      “what to keep in mind” section, because early results often look stronger than they turn out
-      to be.
+      One section of the front page follows new studies on how artificial intelligence is being used
+      in Crohn’s and colitis research. An AI research assistant checks journals and preprint servers
+      each day, and a study is listed only once it has been traced to the paper or announcement
+      itself. For these we write our own short headline and link straight to the original; we don’t
+      reproduce or summarize the study. Most of this work is early research, not an available
+      treatment.
     </p>
-
-    <h2>What this site can’t tell you</h2>
+    <h2>Sources</h2>
     <p>
-      AI-written summaries can be wrong, and a summary is never a substitute for the paper. Nearly
-      everything tracked here is early research: a new drug target or a better-performing algorithm
-      is usually years away from changing care, and many never do. If something here looks relevant
-      to you, the right next step is a conversation with your gastroenterologist.
+      Every site whose work appears here is listed at the foot of the front page. If you publish one
+      of them and would rather not be linked, <NuxtLink to="/contact">tell us</NuxtLink> and we’ll
+      remove it.
     </p>
-    <p>
-      If you find a mistake, email
-      <a href="mailto:corrections@ibdwire.com">corrections@ibdwire.com</a> and we will fix it.
-    </p>
-
     <h2>Not medical advice</h2>
     <p>
-      {{ cfg.siteName }} is an information service, not a healthcare provider. Nothing here is medical
-      advice. Always talk to a qualified clinician about your diagnosis and treatment.
+      {{ cfg.siteName }} is a news service, not a healthcare provider. Nothing here is medical advice.
+      Always talk to a qualified clinician about your diagnosis and treatment.
     </p>
     <p>
-      Questions, or research you think we should include?
+      Questions or a source you think we should include?
       <NuxtLink to="/contact">Get in touch</NuxtLink>.
     </p>
   </article>

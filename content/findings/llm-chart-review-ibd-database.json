@@ -3,31 +3,8 @@
   "title": "Clinicians checking a language model's work built an IBD research database faster and more accurately than by hand",
   "date": "2026-08-22",
   "added": "2026-12-04",
-  "area": "patient-data",
   "evidence": "peer-reviewed",
-  "institutions": [
-    "Hasso Plattner Institute",
-    "Icahn School of Medicine at Mount Sinai"
-  ],
-  "summary": "Research databases are usually filled in by people reading through medical charts, which is slow and error-prone. This team built a system in which open-source language models read IBD clinical notes, pull out the required details, and show the passage each value came from. Four clinicians each processed 20 patients: 10 by reading charts the usual way and 10 by reviewing and correcting the model's output. Median time per patient fell from 9.4 minutes to 3.6 minutes, and accuracy against the reference answers rose from 68% to 89%.",
-  "aiRole": "Open-source large language models, run locally inside the hospital's secure computing environment, extracted structured variables from clinical notes and attached a source citation to each one for a human to verify.",
-  "whyItMatters": "Faster, more accurate databases mean more IBD research can be done with the records hospitals already hold. The team released the extraction pipeline and review interface so others can reuse them.",
-  "caveats": "It was a small study with four clinicians at one institution, recreating one existing database. It concerns preparing data for research, not making decisions about patient care, and results may differ with other record systems.",
-  "sources": [
-    {
-      "label": "BMC Medical Informatics and Decision Making",
-      "url": "https://doi.org/10.1186/s12911-026-03777-7",
-      "type": "paper"
-    },
-    {
-      "label": "PubMed record",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/43053015/",
-      "type": "paper"
-    },
-    {
-      "label": "Project code on GitHub",
-      "url": "https://github.com/xllm-study/xllm",
-      "type": "code"
-    }
-  ]
+  "source": "BMC Medical Informatics and Decision Making",
+  "url": "https://doi.org/10.1186/s12911-026-03777-7",
+  "site": "https://bmcmedinformdecismak.biomedcentral.com/"
 }

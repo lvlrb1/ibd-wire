@@ -3,31 +3,8 @@
   "title": "Machine learning helps explain how the first known Crohn's gene, NOD2, keeps gut inflammation in check",
   "date": "2025-10-02",
   "added": "2026-12-04",
-  "area": "genetics",
   "evidence": "peer-reviewed",
-  "featured": true,
-  "institutions": [
-    "UC San Diego School of Medicine"
-  ],
-  "summary": "NOD2 was the first gene linked to Crohn's disease, but how its variants cause harm has been unclear. Researchers studied macrophages, immune cells in the gut wall that either drive inflammation or calm it. They identified a set of 53 genes that tells the two types apart in IBD, and the top-ranked gene on the calming side makes a protein called girdin. In lab experiments, girdin attached to one end of the NOD2 protein, and NOD2 needed that connection to damp down inflammation and clear bacteria. A Crohn's-linked NOD2 variant called 1007fs is missing that end and could not attach to girdin. Mice whose immune cells lacked girdin had worse colitis.",
-  "aiRole": "A machine-learning classifier narrowed a broader 338-gene macrophage signature down to the 53 genes that best separate inflammatory from non-inflammatory macrophages in colon tissue data. That ranking is what pointed the team to girdin, which they then tested in the lab.",
-  "whyItMatters": "It gives a concrete molecular explanation for how one well-known Crohn's variant may weaken the gut's ability to control bacteria and inflammation, and a specific protein interaction that drug researchers can now study.",
-  "caveats": "The evidence comes from gene-expression data, biochemistry and mice, not from treating people. No drug acts on this interaction yet, and many people with Crohn's do not carry this NOD2 variant, so it would not explain their disease.",
-  "sources": [
-    {
-      "label": "Journal of Clinical Investigation",
-      "url": "https://doi.org/10.1172/JCI190851",
-      "type": "paper"
-    },
-    {
-      "label": "PubMed record",
-      "url": "https://pubmed.ncbi.nlm.nih.gov/41321314/",
-      "type": "paper"
-    },
-    {
-      "label": "UC San Diego",
-      "url": "https://today.ucsd.edu/story/rebalancing-the-gut-how-ai-solved-a-25-year-crohns-disease-mystery",
-      "type": "press"
-    }
-  ]
+  "source": "Journal of Clinical Investigation",
+  "url": "https://doi.org/10.1172/JCI190851",
+  "site": "https://www.jci.org/"
 }
