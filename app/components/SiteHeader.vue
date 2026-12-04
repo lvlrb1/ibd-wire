@@ -14,5 +14,9 @@ const today = longDate()
       <p class="masthead__tagline">{{ cfg.siteTagline }}</p>
       <p class="masthead__date">{{ today }}</p>
     </div>
+    <p class="container notice">
+      News headlines only — not medical advice. Talk to your doctor before changing any treatment.
+      <NuxtLink to="/disclaimer">Medical disclaimer</NuxtLink>
+    </p>
   </header>
 </template>

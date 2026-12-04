@@ -12,7 +12,7 @@ useSeoMeta({
     <p>
       {{ cfg.siteName }} is an independent news aggregator focused entirely on
       <strong>Crohn’s disease</strong> and <strong>ulcerative colitis</strong> — the two main forms of
-      inflammatory bowel disease (IBD). We scan trusted medical publications, research feeds, and
+      inflammatory bowel disease (IBD). We scan news outlets, medical publications, research feeds, and
       science news several times a day and pull the most relevant headlines into one fast,
       no-nonsense page.
     </p>
@@ -26,7 +26,9 @@ useSeoMeta({
     <h2>Not medical advice</h2>
     <p>
       {{ cfg.siteName }} is a news service, not a healthcare provider. Nothing here is medical advice.
-      Always talk to a qualified clinician about your diagnosis and treatment.
+      Headlines are gathered automatically and are not reviewed by medical professionals. Always talk
+      to a qualified clinician about your diagnosis and treatment, and never change your treatment
+      because of a headline. See our <NuxtLink to="/disclaimer">Medical Disclaimer</NuxtLink>.
     </p>
     <p>
       Questions or a source you think we should include?

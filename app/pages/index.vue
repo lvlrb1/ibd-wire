@@ -37,7 +37,7 @@ const isBreaking = computed(() => {
 // SEO
 const metaDescription =
   'The latest Crohn’s disease and ulcerative colitis news — research, new treatments and biologics, ' +
-  'FDA approvals, clinical trials, and diet — aggregated from trusted sources and updated twice daily.'
+  'FDA approvals, clinical trials, and diet — aggregated from news and research sources and updated twice daily.'
 
 useSeoMeta({
   title: '', // uses site titleTemplate default
@@ -125,7 +125,7 @@ useHead(() => ({
     <section class="seo-intro">
       <p>
         <strong>{{ cfg.siteName }}</strong> is a continuously updated news roundup for
-        <strong>Crohn’s disease</strong> and <strong>ulcerative colitis</strong>. We scan trusted
+        <strong>Crohn’s disease</strong> and <strong>ulcerative colitis</strong>. We scan news outlets,
         medical publications, research feeds, and science news several times a day and gather the
         most relevant headlines — covering
         <NuxtLink to="/topic/biologics">biologics</NuxtLink> and

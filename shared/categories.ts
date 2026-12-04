@@ -39,13 +39,13 @@ export const CATEGORIES: Category[] = [
     slug: 'diet-nutrition',
     label: 'Diet & Nutrition',
     keywords: ['diet', 'nutrition', 'food', 'eating', 'fiber', 'probiotic', 'supplement', 'vitamin', 'gluten', 'fodmap', 'enteral', 'recipe', 'meal'],
-    blurb: 'Diet, nutrition, and food-related guidance for managing Crohn’s and colitis symptoms.',
+    blurb: 'News and research on diet, nutrition, and food in Crohn’s disease and ulcerative colitis.',
   },
   {
     slug: 'living-with-ibd',
     label: 'Living With IBD',
     keywords: ['living with', 'patient', 'mental health', 'quality of life', 'ostomy', 'stoma', 'fatigue', 'flare', 'remission', 'lifestyle', 'exercise', 'story', 'advocacy', 'awareness'],
-    blurb: 'Practical advice, patient stories, and lifestyle tips for living well with inflammatory bowel disease.',
+    blurb: 'Patient stories and news about daily life, mental health, and wellbeing with inflammatory bowel disease.',
   },
   {
     slug: 'general',

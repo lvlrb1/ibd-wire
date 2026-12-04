@@ -6,7 +6,7 @@ export default defineEventHandler(async (event) => {
   const base = useRuntimeConfig().public.siteUrl.replace(/\/$/, '')
   const lastmod = new Date((await newestTimestamp()) || Date.now()).toISOString()
 
-  const staticPages = ['', '/about', '/advertise', '/privacy', '/terms', '/contact']
+  const staticPages = ['', '/about', '/advertise', '/privacy', '/terms', '/disclaimer', '/contact']
   const urls: { loc: string; changefreq: string; priority: string; lastmod: string }[] = []
 
   for (const p of staticPages) {

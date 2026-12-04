@@ -16,6 +16,11 @@ useSeoMeta({
       <li>Corrections &amp; source removal requests: <a href="mailto:corrections@ibdwire.com">corrections@ibdwire.com</a></li>
     </ul>
     <p>
+      We’re a news service and can’t give medical advice or answer questions about your own health or
+      treatment. Please take those to your doctor. See our
+      <NuxtLink to="/disclaimer">Medical Disclaimer</NuxtLink>.
+    </p>
+    <p>
       Are you a publisher who would prefer we not link to your content? Email us and we’ll remove your
       source promptly.
     </p>

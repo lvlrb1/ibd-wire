@@ -30,7 +30,7 @@ export default defineEventHandler(async (event) => {
   <channel>
     <title>${esc(cfg.siteName)} — Crohn’s &amp; Colitis News</title>
     <link>${base}</link>
-    <description>${esc(cfg.siteTagline)}</description>
+    <description>${esc(cfg.siteTagline)} News headlines only; not medical advice.</description>
     <language>en-us</language>
 ${body}
   </channel>
